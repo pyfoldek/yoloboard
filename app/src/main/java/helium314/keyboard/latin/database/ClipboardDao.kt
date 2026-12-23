@@ -214,10 +214,10 @@ class ClipboardDao private constructor(private val db: Database) {
     }
 
     fun clear() {
-        if (count() == 0) return
-        cache.clear()
-        listener?.onClipsRemoved(0, count())
-        db.writableDatabase.delete(TABLE, null, null)
+        val count = count()
+        if (count == 0) return
+        delete(cache.toList()) // also deletes files
+        listener?.onClipsRemoved(0, count)
     }
 
     fun cleanupFiles(prefs: SharedPreferences) {

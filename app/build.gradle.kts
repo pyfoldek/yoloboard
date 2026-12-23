@@ -10,20 +10,34 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "helium314.keyboard"
-        minSdk = 21
+        applicationId = "org.pyfold.yoloboard"
+        minSdk = 26
         targetSdk = 37
-        versionCode = 4201
-        versionName = "4.2"
+        versionCode = 10000 // must stay above 4201, see AppUpgrade.kt
+        versionName = "1.0.0"
         ndk {
             abiFilters.clear()
-            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
+            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86_64"))
         }
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
 
+    // the key is only available in the GitHub build
+    val keystore = System.getenv("YOLOBOARD_KEYSTORE")
+    if (keystore != null) {
+        signingConfigs {
+            create("release") {
+                storeFile = file(keystore)
+                storePassword = System.getenv("YOLOBOARD_KEYSTORE_PASSWORD")
+                keyAlias = "yoloboard"
+                keyPassword = System.getenv("YOLOBOARD_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = false
             isDebuggable = false
@@ -66,7 +80,7 @@ android {
             }
             variant.outputs.forEach { output ->
                 if (output is com.android.build.api.variant.impl.VariantOutputImpl) {
-                    output.outputFileName = "HeliBoard_${defaultConfig.versionName}-${variant.buildType}.apk"
+                    output.outputFileName = "YoloBoard_${defaultConfig.versionName}-${variant.buildType}.apk"
                 }
             }
         }
@@ -78,12 +92,15 @@ android {
         compose = true
     }
 
-    externalNativeBuild {
-        ndkBuild {
-            path = File("src/main/jni/Android.mk")
+    // -PskipNative: compile and test the Kotlin/Java part on a machine without the NDK
+    if (!project.hasProperty("skipNative")) {
+        externalNativeBuild {
+            ndkBuild {
+                path = File("src/main/jni/Android.mk")
+            }
         }
+        ndkVersion = "28.0.13004108"
     }
-    ndkVersion = "28.0.13004108"
 
     packaging {
         jniLibs {
@@ -95,6 +112,7 @@ android {
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
+            all { it.maxParallelForks = 3 }
         }
     }
 

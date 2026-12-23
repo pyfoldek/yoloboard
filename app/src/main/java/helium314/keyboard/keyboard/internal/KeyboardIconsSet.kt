@@ -157,6 +157,9 @@ class KeyboardIconsSet private constructor() {
                     ToolbarKey.PAGE_END -> R.drawable.ic_page_end
                     ToolbarKey.SPLIT -> R.drawable.ic_ime_switcher
                     ToolbarKey.BACKGROUND_GATHERING -> R.drawable.ic_settings_gesture
+                    ToolbarKey.FIX_LAYOUT -> R.drawable.yolo_swap
+                    ToolbarKey.SECRET_TEXT -> R.drawable.yolo_lock
+                    ToolbarKey.PASSWORD -> R.drawable.yolo_key
                 })
             }
         } }
@@ -221,6 +224,9 @@ class KeyboardIconsSet private constructor() {
                     ToolbarKey.PAGE_END -> R.drawable.ic_page_end
                     ToolbarKey.SPLIT -> R.drawable.ic_ime_switcher
                     ToolbarKey.BACKGROUND_GATHERING -> R.drawable.ic_settings_gesture
+                    ToolbarKey.FIX_LAYOUT -> R.drawable.yolo_swap
+                    ToolbarKey.SECRET_TEXT -> R.drawable.yolo_lock
+                    ToolbarKey.PASSWORD -> R.drawable.yolo_key
                 })
             }
         } }
@@ -285,6 +291,9 @@ class KeyboardIconsSet private constructor() {
                     ToolbarKey.PAGE_END -> R.drawable.ic_page_end_rounded
                     ToolbarKey.SPLIT -> R.drawable.ic_ime_switcher
                     ToolbarKey.BACKGROUND_GATHERING -> R.drawable.ic_settings_gesture
+                    ToolbarKey.FIX_LAYOUT -> R.drawable.yolo_swap
+                    ToolbarKey.SECRET_TEXT -> R.drawable.yolo_lock
+                    ToolbarKey.PASSWORD -> R.drawable.yolo_key
                 })
             }
         } }

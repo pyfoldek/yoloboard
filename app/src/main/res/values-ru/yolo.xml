@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="theme_name_yolo" tools:keep="@string/theme_name_yolo">Палитра YoloBoard</string>
+    <string name="yolo_palette_system" tools:keep="@string/yolo_palette_system">Обои</string>
+    <string name="yolo_palette_violet" tools:keep="@string/yolo_palette_violet">Фиолетовая</string>
+    <string name="yolo_palette_blue" tools:keep="@string/yolo_palette_blue">Синяя</string>
+    <string name="yolo_palette_teal" tools:keep="@string/yolo_palette_teal">Бирюзовая</string>
+    <string name="yolo_palette_green" tools:keep="@string/yolo_palette_green">Зелёная</string>
+    <string name="yolo_palette_gold" tools:keep="@string/yolo_palette_gold">Золотая</string>
+    <string name="yolo_palette_orange" tools:keep="@string/yolo_palette_orange">Оранжевая</string>
+    <string name="yolo_palette_red" tools:keep="@string/yolo_palette_red">Красная</string>
+    <string name="yolo_palette_pink" tools:keep="@string/yolo_palette_pink">Розовая</string>
+    <string name="yolo_palette_mono" tools:keep="@string/yolo_palette_mono">Чёрно-белая</string>
+    <string name="yolo_palette_custom" tools:keep="@string/yolo_palette_custom">Своя</string>
+    <string name="fix_layout" tools:keep="@string/fix_layout">Исправить раскладку (ghbdtn → привет)</string>
+    <string name="secret_text" tools:keep="@string/secret_text">Зашифровать или прочитать сообщение</string>
+    <string name="password" tools:keep="@string/password">Вставить новый пароль</string>
+    <string name="yolo_incognito_app_on" tools:keep="@string/yolo_incognito_app_on">В этом приложении всегда инкогнито</string>
+    <string name="yolo_incognito_app_off" tools:keep="@string/yolo_incognito_app_off">Инкогнито в этом приложении выключено</string>
+    <string name="yolo_secret_no_phrase" tools:keep="@string/yolo_secret_no_phrase">Сначала задайте секретную фразу в настройках</string>
+    <string name="yolo_secret_too_long" tools:keep="@string/yolo_secret_too_long">Текст слишком длинный</string>
+    <string name="yolo_secret_nothing" tools:keep="@string/yolo_secret_nothing">Нечего шифровать или читать</string>
+    <string name="yolo_secret_wrong_phrase" tools:keep="@string/yolo_secret_wrong_phrase">Зашифровано другой фразой</string>
+    <string name="yolo_slogan" tools:keep="@string/yolo_slogan">всё, что вы пишете, остаётся здесь</string>
+    <string name="yolo_group_typing" tools:keep="@string/yolo_group_typing">Набор текста</string>
+    <string name="yolo_group_look" tools:keep="@string/yolo_group_look">Внешний вид</string>
+    <string name="yolo_group_more" tools:keep="@string/yolo_group_more">Ещё</string>
+    <string name="yolo_privacy" tools:keep="@string/yolo_privacy">Приватность</string>
+    <string name="yolo_privacy_summary" tools:keep="@string/yolo_privacy_summary">Инкогнито, скриншоты, очистка данных</string>
+    <string name="yolo_tools" tools:keep="@string/yolo_tools">Инструменты</string>
+    <string name="yolo_tools_summary" tools:keep="@string/yolo_tools_summary">Калькулятор, пароли, секретные сообщения</string>
+    <string name="yolo_appearance_summary" tools:keep="@string/yolo_appearance_summary">Палитра, форма, размер</string>
+    <string name="yolo_preferences_summary" tools:keep="@string/yolo_preferences_summary">Вибрация, звук, буфер обмена, доп. клавиши</string>
+    <string name="yolo_toolbar_summary" tools:keep="@string/yolo_toolbar_summary">Кнопки над клавишами</string>
+    <string name="yolo_correction_summary" tools:keep="@string/yolo_correction_summary">Автозамена и подсказки</string>
+    <string name="yolo_palette" tools:keep="@string/yolo_palette">Палитра</string>
+    <string name="yolo_hue" tools:keep="@string/yolo_hue">Оттенок</string>
+    <string name="yolo_amoled" tools:keep="@string/yolo_amoled">Чистый чёрный</string>
+    <string name="yolo_amoled_summary" tools:keep="@string/yolo_amoled_summary">Чёрный фон в тёмной теме</string>
+    <string name="yolo_corners" tools:keep="@string/yolo_corners">Скругление клавиш</string>
+    <string name="yolo_press_animation" tools:keep="@string/yolo_press_animation">Анимация нажатия</string>
+    <string name="yolo_press_animation_summary" tools:keep="@string/yolo_press_animation_summary">Нажатая клавиша меняет форму</string>
+    <string name="yolo_try" tools:keep="@string/yolo_try">Проверьте клавиатуру здесь</string>
+    <string name="yolo_offline" tools:keep="@string/yolo_offline">Нет доступа к интернету</string>
+    <string name="yolo_offline_summary" tools:keep="@string/yolo_offline_summary">У приложения нет такого разрешения, отправить что-либо оно не может</string>
+    <string name="yolo_group_incognito" tools:keep="@string/yolo_group_incognito">Инкогнито</string>
+    <string name="yolo_group_protection" tools:keep="@string/yolo_group_protection">Защита</string>
+    <string name="yolo_group_data" tools:keep="@string/yolo_group_data">Данные на телефоне</string>
+    <string name="yolo_incognito_apps" tools:keep="@string/yolo_incognito_apps">Инкогнито в приложениях</string>
+    <string name="yolo_incognito_apps_summary" tools:keep="@string/yolo_incognito_apps_summary">Слова и буфер там не запоминаются</string>
+    <string name="yolo_hide_from_screenshots" tools:keep="@string/yolo_hide_from_screenshots">Скрывать на скриншотах</string>
+    <string name="yolo_hide_never" tools:keep="@string/yolo_hide_never">Никогда</string>
+    <string name="yolo_hide_passwords" tools:keep="@string/yolo_hide_passwords">При вводе пароля</string>
+    <string name="yolo_hide_always" tools:keep="@string/yolo_hide_always">Всегда</string>
+    <string name="yolo_skip_sensitive_clips" tools:keep="@string/yolo_skip_sensitive_clips">Не хранить скопированные пароли</string>
+    <string name="yolo_skip_sensitive_clips_summary" tools:keep="@string/yolo_skip_sensitive_clips_summary">Текст с пометкой «секретный» не попадает в историю буфера</string>
+    <string name="yolo_wipe" tools:keep="@string/yolo_wipe">Стереть всё запомненное</string>
+    <string name="yolo_wipe_summary" tools:keep="@string/yolo_wipe_summary">Выученные слова, история буфера, недавние эмодзи</string>
+    <string name="yolo_wipe_confirm" tools:keep="@string/yolo_wipe_confirm">Выученные слова, история буфера вместе с закреплённым и недавние эмодзи будут удалены. Вернуть их нельзя. Личный словарь останется.</string>
+    <string name="yolo_wipe_action" tools:keep="@string/yolo_wipe_action">Стереть</string>
+    <string name="yolo_wipe_done" tools:keep="@string/yolo_wipe_done">Стёрто</string>
+    <string name="yolo_calculator" tools:keep="@string/yolo_calculator">Калькулятор</string>
+    <string name="yolo_calculator_summary" tools:keep="@string/yolo_calculator_summary">Наберите 12*3= и ответ появится над клавишами</string>
+    <string name="yolo_clean_links" tools:keep="@string/yolo_clean_links">Чистые ссылки</string>
+    <string name="yolo_clean_links_summary" tools:keep="@string/yolo_clean_links_summary">Убирает метки слежки вроде utm_source из вставляемых ссылок</string>
+    <string name="yolo_group_passwords" tools:keep="@string/yolo_group_passwords">Пароли</string>
+    <string name="yolo_password_length" tools:keep="@string/yolo_password_length">Длина</string>
+    <string name="yolo_password_symbols" tools:keep="@string/yolo_password_symbols">Спецсимволы</string>
+    <string name="yolo_group_secret" tools:keep="@string/yolo_group_secret">Секретные сообщения</string>
+    <string name="yolo_secret_phrase" tools:keep="@string/yolo_secret_phrase">Секретная фраза</string>
+    <string name="yolo_secret_phrase_set" tools:keep="@string/yolo_secret_phrase_set">Задана. Замок на панели шифрует текст, а скопированное сообщение открывается над клавишами</string>
+    <string name="yolo_secret_phrase_unset" tools:keep="@string/yolo_secret_phrase_unset">Договоритесь с другом о фразе и пишите в любом мессенджере так, чтобы прочли только вы</string>
+    <string name="yolo_secret_phrase_hint" tools:keep="@string/yolo_secret_phrase_hint">Чем длиннее, тем надёжнее. Назовите её при встрече. Пустое поле удаляет фразу.</string>
+    <string name="yolo_secret_phrase_error" tools:keep="@string/yolo_secret_phrase_error">Не удалось сохранить фразу</string>
+    <string name="yolo_based_on" tools:keep="@string/yolo_based_on">Основано на HeliBoard</string>
+    <string name="yolo_based_on_summary" tools:keep="@string/yolo_based_on_summary">Открытая клавиатура от HeliBorg и участников</string>
+</resources>

@@ -57,7 +57,6 @@ fun AboutScreen(
         SettingsWithoutKey.LICENSE,
         SettingsWithoutKey.HIDDEN_FEATURES,
         SettingsWithoutKey.GITHUB_WIKI,
-        SettingsWithoutKey.COMMUNITY_LINKS,
         SettingsWithoutKey.GITHUB,
         SettingsWithoutKey.SAVE_LOG,
     )
@@ -69,12 +68,12 @@ fun AboutScreen(
 }
 
 fun createAboutSettings(context: Context) = listOf(
-    Setting(context, SettingsWithoutKey.APP, R.string.english_ime_name, R.string.app_slogan) {
+    Setting(context, SettingsWithoutKey.APP, R.string.english_ime_name, R.string.yolo_slogan) {
         Preference(
             name = it.title,
             description = it.description,
             onClick = { },
-            icon = R.mipmap.ic_launcher_round
+            icon = R.drawable.yolo_shield
         )
     },
     Setting(context, SettingsWithoutKey.VERSION, R.string.version) {
@@ -161,7 +160,7 @@ fun createAboutSettings(context: Context) = listOf(
             icon = R.drawable.ic_settings_about_community
         )
      },
-    Setting(context, SettingsWithoutKey.GITHUB, R.string.about_github_link) {
+    Setting(context, SettingsWithoutKey.GITHUB, R.string.yolo_based_on, R.string.yolo_based_on_summary) {
         val ctx = LocalContext.current
         Preference(
             name = it.title,

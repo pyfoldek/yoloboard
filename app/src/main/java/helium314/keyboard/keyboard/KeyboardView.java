@@ -41,6 +41,8 @@ import helium314.keyboard.latin.suggestions.MoreSuggestions;
 import helium314.keyboard.latin.suggestions.MoreSuggestionsView;
 import helium314.keyboard.latin.utils.TypefaceUtils;
 
+import helium314.keyboard.yolo.YoloKeyDrawable;
+import helium314.keyboard.yolo.YoloKeyPress;
 import java.util.HashSet;
 
 /** A view that renders a virtual {@link Keyboard}. */
@@ -65,6 +67,7 @@ public class KeyboardView extends View {
     private final Rect mKeyBackgroundPadding = new Rect();
     private static final float KET_TEXT_SHADOW_RADIUS_DISABLED = -1.0f;
     private final Colors mColors;
+    private final YoloKeyPress mKeyPress = new YoloKeyPress(this);
     private float mKeyScaleForText;
     protected float mFontSizeMultiplier;
     protected float mHintFontSizeMultiplier;
@@ -185,6 +188,7 @@ public class KeyboardView extends View {
         }
 
         mKeyboard = keyboard;
+        mKeyPress.reset();
         mKeyScaleForText = (float) Math.sqrt(1 / Settings.getValues().mKeyboardHeightScale);
         int scale = Math.min(2 * keyboard.mMostCommonKeyWidth, keyboard.mMostCommonKeyHeight - keyboard.mVerticalGap);
         int scaledKeySize = (int) (scale * mKeyScaleForText);
@@ -326,6 +330,7 @@ public class KeyboardView extends View {
 
         mInvalidatedKeys.clear();
         mInvalidateAllKeys = false;
+        mKeyPress.requestNextFrame();
     }
 
     private void onDrawKey(@NonNull final Key key, @NonNull final Canvas canvas,
@@ -339,12 +344,23 @@ public class KeyboardView extends View {
         final KeyDrawParams params = mKeyDrawParams.mayCloneAndUpdateParams((int) (key.getHeight() * mKeyScaleForText), attr);
         params.mAnimAlpha = Constants.Color.ALPHA_OPAQUE;
 
+        float press = 0f;
         if (!key.isSpacer()) {
             final Drawable background = key.selectBackgroundDrawable(
                     mKeyBackground, mFunctionalKeyBackground, mSpacebarBackground, mActionKeyBackground);
+            if (background instanceof YoloKeyDrawable) {
+                press = mKeyPress.progress(key);
+                ((YoloKeyDrawable) background).setProgress(press);
+                if (press > 0f) {
+                    final float scale = 1f - YoloKeyPress.SHRINK * press;
+                    canvas.save();
+                    canvas.scale(scale, scale, key.getDrawWidth() / 2f, key.getHeight() / 2f);
+                }
+            }
             onDrawKeyBackground(key, canvas, background);
         }
         onDrawKeyTopVisuals(key, canvas, paint, params);
+        if (press > 0f) canvas.restore();
 
         canvas.translate(-keyDrawX, -keyDrawY);
     }
@@ -630,6 +646,7 @@ public class KeyboardView extends View {
     @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
+        mKeyPress.reset();
         freeOffscreenBuffer();
     }
 

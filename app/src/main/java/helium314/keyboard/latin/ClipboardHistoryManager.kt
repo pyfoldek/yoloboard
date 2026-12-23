@@ -34,6 +34,8 @@ import helium314.keyboard.latin.utils.InputTypeUtils
 import helium314.keyboard.latin.utils.Log
 import helium314.keyboard.latin.utils.ToolbarKey
 import helium314.keyboard.latin.utils.prefs
+import helium314.keyboard.yolo.LinkCleaner
+import helium314.keyboard.yolo.YoloPrefs
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -76,12 +78,15 @@ class ClipboardHistoryManager(
         if (clipData.itemCount == 0) return
         val clipItem = clipData.getItemAt(0) ?: return
         val description = clipData.description ?: return
+        if (latinIME.mSettings.current.mIncognitoModeEnabled) return
+        if (ClipboardManagerCompat.getClipSensitivity(description) == true // e.g. from a password manager
+            && latinIME.prefs().getBoolean(YoloPrefs.SKIP_SENSITIVE_CLIPS, YoloPrefs.DEFAULT_SKIP_SENSITIVE_CLIPS)) return
         val timeStamp = ClipboardManagerCompat.getClipTimestamp(clipData)
 
         if (description.hasMimeType("text/*")) {
             val content = clipItem.coerceToText(latinIME)
             if (TextUtils.isEmpty(content)) return
-            clipboardDao?.addClip(timeStamp, false, content.toString())
+            clipboardDao?.addClip(timeStamp, false, cleanLinks(content.toString()))
         } else if (maySaveFromUri(clipItem.uri, latinIME)) {
             clipboardDao?.addClipUri(timeStamp, false, clipItem.uri, description, latinIME)
         }
@@ -93,7 +98,7 @@ class ClipboardHistoryManager(
         if (clipData.itemCount == 0) return null
         val clipItem = clipData.getItemAt(0) ?: return null
         return if (clipData.description?.hasMimeType("text/*") == true)
-            clipItem.coerceToText(latinIME).toString().takeIf { it.isNotEmpty() }
+            cleanLinks(clipItem.coerceToText(latinIME).toString()).takeIf { it.isNotEmpty() }
         else null
     }
 
@@ -137,6 +142,8 @@ class ClipboardHistoryManager(
             }
         }
     }
+
+    private fun cleanLinks(text: String) = if (YoloPrefs.cleanLinks(latinIME.prefs())) LinkCleaner.clean(text) else text
 
     fun toggleClipPinned(id: Long) {
         clipboardDao?.togglePinned(id)
@@ -195,7 +202,8 @@ class ClipboardHistoryManager(
         if (!hasText && !hasImage) return null
         val timeStamp = ClipboardManagerCompat.getClipTimestamp(clipData)
         if (System.currentTimeMillis() - timeStamp > RECENT_TIME_MILLIS) return null
-        val content = clipItem.coerceToText(latinIME)
+        val content = cleanLinks(clipItem.coerceToText(latinIME).toString())
+        if (hasText && latinIME.yoloActions.onClipSuggestion(content)) return null
 
         // create the view
         val binding = ClipboardSuggestionBinding.inflate(LayoutInflater.from(latinIME), parent, false)

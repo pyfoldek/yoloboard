@@ -164,12 +164,8 @@ object BackgroundGatheringCache {
 @JvmField
 var useBackgroundGathering = false
 
-fun setUseBackgroundGathering(context: Context, editorInfo: EditorInfo): Boolean {
-    useBackgroundGathering = isBackgroundGatheringUsed(context, editorInfo)
-    if (!useBackgroundGathering)
-        BackgroundGatheringCache.clear()
-    return useBackgroundGathering
-}
+// YoloBoard doesn't take part in the data gathering project, so nothing is ever recorded
+fun setUseBackgroundGathering(context: Context, editorInfo: EditorInfo): Boolean = false
 
 private fun isBackgroundGatheringUsed(context: Context, editorInfo: EditorInfo): Boolean {
     if (!JniUtils.sHaveGestureLib) return false

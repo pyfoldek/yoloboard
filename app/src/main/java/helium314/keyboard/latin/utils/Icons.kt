@@ -17,6 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import helium314.keyboard.latin.R
+import helium314.keyboard.settings.RoundButton
 
 @Composable
 fun NextScreenIcon() {
@@ -66,7 +67,7 @@ fun ExpandButton(enabled: Boolean = true, onClick: () -> Unit) {
 
 @Composable
 fun BackButton(onClick: () -> Unit) {
-    IconButton(onClick = onClick) {
+    RoundButton(onClick = onClick) {
         Icon(
             painterResource(R.drawable.ic_arrow_back),
             stringResource(R.string.spoken_description_action_previous)

@@ -93,6 +93,8 @@ import helium314.keyboard.latin.utils.ToolbarMode;
 import helium314.keyboard.settings.SettingsActivity2;
 import kotlin.Unit;
 
+import helium314.keyboard.yolo.YoloActions;
+
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.util.ArrayList;
@@ -196,6 +198,7 @@ public class LatinIME extends InputMethodService implements
     private GestureConsumer mGestureConsumer = GestureConsumer.NULL_GESTURE_CONSUMER;
 
     private final ClipboardHistoryManager mClipboardHistoryManager = new ClipboardHistoryManager(this);
+    private final YoloActions mYoloActions = new YoloActions(this, mInputLogic);
 
     public static final class UIHandler extends LeakGuardHandlerWrapper<LatinIME> {
         private static final int MSG_UPDATE_SHIFT_STATE = 0;
@@ -703,8 +706,18 @@ public class LatinIME extends InputMethodService implements
         return mDictionaryFacilitator.localesAndConfidences();
     }
 
+    public YoloActions getYoloActions() {
+        return mYoloActions;
+    }
+
+    @Nullable
+    public SuggestionStripView getSuggestionStripView() {
+        return mSuggestionStripView;
+    }
+
     @Override
     public void onDestroy() {
+        mYoloActions.onDestroy();
         mClipboardHistoryManager.onDestroy();
         mDictionaryFacilitator.closeDictionaries();
         mSettings.onDestroy();
@@ -895,6 +908,7 @@ public class LatinIME extends InputMethodService implements
         switcher.updateKeyboardTheme(mDisplayContext);
         MainKeyboardView mainKeyboardView = switcher.getMainKeyboardView();
         currentSettingsValues = mSettings.getCurrent(); // settingsValues may have been reloaded
+        YoloActions.protectWindow(getWindow().getWindow(), currentSettingsValues, this);
 
         if (editorInfo == null) {
             Log.e(TAG, "Null EditorInfo in onStartInputView()");
@@ -1007,7 +1021,8 @@ public class LatinIME extends InputMethodService implements
         }
 
         mainKeyboardView.setMainDictionaryAvailability(mDictionaryFacilitator.hasAtLeastOneInitializedMainDictionary());
-        mainKeyboardView.setKeyPreviewPopupEnabled(currentSettingsValues.mKeyPreviewPopupOn);
+        mainKeyboardView.setKeyPreviewPopupEnabled(currentSettingsValues.mKeyPreviewPopupOn
+                && !currentSettingsValues.mInputAttributes.mIsPasswordField); // nobody should be able to read along
         mainKeyboardView.setSlidingKeyInputPreviewEnabled(currentSettingsValues.mSlidingKeyInputPreviewEnabled);
         mainKeyboardView.setGestureHandlingEnabledByUser(
                 currentSettingsValues.mGestureInputEnabled,
@@ -1506,6 +1521,8 @@ public class LatinIME extends InputMethodService implements
             return;
         }
 
+        if (tryShowCalculation()) return;
+
         final boolean isEmptyApplicationSpecifiedCompletions =
                 currentSettingsValues.mInputAttributes.mApplicationSpecifiedCompletionOn
                         && suggestedWords.isEmpty();
@@ -1567,12 +1584,20 @@ public class LatinIME extends InputMethodService implements
      */
     public boolean tryShowClipboardSuggestion() {
         if (!hasSuggestionStripView()) return false;
+        if (tryShowCalculation()) return true;
         View clipboardView = mClipboardHistoryManager.getClipboardSuggestionView(getCurrentInputEditorInfo(), mSuggestionStripView);
         if (clipboardView != null) {
             mSuggestionStripView.setExternalSuggestionView(clipboardView, false);
             return true;
         }
         return false;
+    }
+
+    private boolean tryShowCalculation() {
+        final View view = mYoloActions.getCalculationView(mSuggestionStripView);
+        if (view == null) return false;
+        mSuggestionStripView.setExternalSuggestionView(view, false);
+        return true;
     }
 
     // This will first try showing a clipboard suggestion. On success, the toolbar will be hidden

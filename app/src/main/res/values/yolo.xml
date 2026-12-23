@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="theme_name_yolo" tools:keep="@string/theme_name_yolo">YoloBoard palette</string>
+    <string name="yolo_palette_system" tools:keep="@string/yolo_palette_system">Wallpaper</string>
+    <string name="yolo_palette_violet" tools:keep="@string/yolo_palette_violet">Violet</string>
+    <string name="yolo_palette_blue" tools:keep="@string/yolo_palette_blue">Blue</string>
+    <string name="yolo_palette_teal" tools:keep="@string/yolo_palette_teal">Teal</string>
+    <string name="yolo_palette_green" tools:keep="@string/yolo_palette_green">Green</string>
+    <string name="yolo_palette_gold" tools:keep="@string/yolo_palette_gold">Gold</string>
+    <string name="yolo_palette_orange" tools:keep="@string/yolo_palette_orange">Orange</string>
+    <string name="yolo_palette_red" tools:keep="@string/yolo_palette_red">Red</string>
+    <string name="yolo_palette_pink" tools:keep="@string/yolo_palette_pink">Pink</string>
+    <string name="yolo_palette_mono" tools:keep="@string/yolo_palette_mono">Monochrome</string>
+    <string name="yolo_palette_custom" tools:keep="@string/yolo_palette_custom">Custom</string>
+    <string name="fix_layout" tools:keep="@string/fix_layout">Fix layout (ghbdtn → привет)</string>
+    <string name="secret_text" tools:keep="@string/secret_text">Encrypt or read a message</string>
+    <string name="password" tools:keep="@string/password">Insert a new password</string>
+    <string name="yolo_incognito_app_on" tools:keep="@string/yolo_incognito_app_on">Always incognito in this app</string>
+    <string name="yolo_incognito_app_off" tools:keep="@string/yolo_incognito_app_off">No longer incognito in this app</string>
+    <string name="yolo_secret_no_phrase" tools:keep="@string/yolo_secret_no_phrase">Set a secret phrase in the settings first</string>
+    <string name="yolo_secret_too_long" tools:keep="@string/yolo_secret_too_long">The text is too long</string>
+    <string name="yolo_secret_nothing" tools:keep="@string/yolo_secret_nothing">Nothing to encrypt or read</string>
+    <string name="yolo_secret_wrong_phrase" tools:keep="@string/yolo_secret_wrong_phrase">Encrypted with a different phrase</string>
+    <string name="yolo_slogan" tools:keep="@string/yolo_slogan">what you type stays here</string>
+    <string name="yolo_group_typing" tools:keep="@string/yolo_group_typing">Typing</string>
+    <string name="yolo_group_look" tools:keep="@string/yolo_group_look">Look</string>
+    <string name="yolo_group_more" tools:keep="@string/yolo_group_more">More</string>
+    <string name="yolo_privacy" tools:keep="@string/yolo_privacy">Privacy</string>
+    <string name="yolo_privacy_summary" tools:keep="@string/yolo_privacy_summary">Incognito, screenshots, clearing data</string>
+    <string name="yolo_tools" tools:keep="@string/yolo_tools">Tools</string>
+    <string name="yolo_tools_summary" tools:keep="@string/yolo_tools_summary">Calculator, passwords, secret messages</string>
+    <string name="yolo_appearance_summary" tools:keep="@string/yolo_appearance_summary">Palette, shape, size</string>
+    <string name="yolo_preferences_summary" tools:keep="@string/yolo_preferences_summary">Vibration, sound, clipboard, extra keys</string>
+    <string name="yolo_toolbar_summary" tools:keep="@string/yolo_toolbar_summary">Buttons above the keys</string>
+    <string name="yolo_correction_summary" tools:keep="@string/yolo_correction_summary">Autocorrection and suggestions</string>
+    <string name="yolo_palette" tools:keep="@string/yolo_palette">Palette</string>
+    <string name="yolo_hue" tools:keep="@string/yolo_hue">Hue</string>
+    <string name="yolo_amoled" tools:keep="@string/yolo_amoled">Pure black</string>
+    <string name="yolo_amoled_summary" tools:keep="@string/yolo_amoled_summary">Black background in the dark theme</string>
+    <string name="yolo_corners" tools:keep="@string/yolo_corners">Key rounding</string>
+    <string name="yolo_press_animation" tools:keep="@string/yolo_press_animation">Animate key presses</string>
+    <string name="yolo_press_animation_summary" tools:keep="@string/yolo_press_animation_summary">A pressed key changes its shape</string>
+    <string name="yolo_try" tools:keep="@string/yolo_try">Try the keyboard here</string>
+    <string name="yolo_offline" tools:keep="@string/yolo_offline">No internet access</string>
+    <string name="yolo_offline_summary" tools:keep="@string/yolo_offline_summary">The app has no such permission, so it can\'t send anything</string>
+    <string name="yolo_group_incognito" tools:keep="@string/yolo_group_incognito">Incognito</string>
+    <string name="yolo_group_protection" tools:keep="@string/yolo_group_protection">Protection</string>
+    <string name="yolo_group_data" tools:keep="@string/yolo_group_data">Data on this phone</string>
+    <string name="yolo_incognito_apps" tools:keep="@string/yolo_incognito_apps">Incognito in apps</string>
+    <string name="yolo_incognito_apps_summary" tools:keep="@string/yolo_incognito_apps_summary">Words and clipboard are not remembered there</string>
+    <string name="yolo_hide_from_screenshots" tools:keep="@string/yolo_hide_from_screenshots">Hide from screenshots</string>
+    <string name="yolo_hide_never" tools:keep="@string/yolo_hide_never">Never</string>
+    <string name="yolo_hide_passwords" tools:keep="@string/yolo_hide_passwords">When typing passwords</string>
+    <string name="yolo_hide_always" tools:keep="@string/yolo_hide_always">Always</string>
+    <string name="yolo_skip_sensitive_clips" tools:keep="@string/yolo_skip_sensitive_clips">Don\'t keep copied passwords</string>
+    <string name="yolo_skip_sensitive_clips_summary" tools:keep="@string/yolo_skip_sensitive_clips_summary">Text that apps mark as sensitive stays out of the clipboard history</string>
+    <string name="yolo_wipe" tools:keep="@string/yolo_wipe">Clear everything learned</string>
+    <string name="yolo_wipe_summary" tools:keep="@string/yolo_wipe_summary">Learned words, clipboard history, recent emojis</string>
+    <string name="yolo_wipe_confirm" tools:keep="@string/yolo_wipe_confirm">Learned words, the clipboard history with pinned items and recent emojis will be deleted. This can\'t be undone. Your personal dictionary stays.</string>
+    <string name="yolo_wipe_action" tools:keep="@string/yolo_wipe_action">Clear</string>
+    <string name="yolo_wipe_done" tools:keep="@string/yolo_wipe_done">Cleared</string>
+    <string name="yolo_calculator" tools:keep="@string/yolo_calculator">Calculator</string>
+    <string name="yolo_calculator_summary" tools:keep="@string/yolo_calculator_summary">Type 12*3= and the result appears above the keys</string>
+    <string name="yolo_clean_links" tools:keep="@string/yolo_clean_links">Clean links</string>
+    <string name="yolo_clean_links_summary" tools:keep="@string/yolo_clean_links_summary">Removes trackers like utm_source from pasted links</string>
+    <string name="yolo_group_passwords" tools:keep="@string/yolo_group_passwords">Passwords</string>
+    <string name="yolo_password_length" tools:keep="@string/yolo_password_length">Length</string>
+    <string name="yolo_password_symbols" tools:keep="@string/yolo_password_symbols">Special characters</string>
+    <string name="yolo_group_secret" tools:keep="@string/yolo_group_secret">Secret messages</string>
+    <string name="yolo_secret_phrase" tools:keep="@string/yolo_secret_phrase">Secret phrase</string>
+    <string name="yolo_secret_phrase_set" tools:keep="@string/yolo_secret_phrase_set">Set. The lock in the toolbar encrypts the text, a copied message opens above the keys</string>
+    <string name="yolo_secret_phrase_unset" tools:keep="@string/yolo_secret_phrase_unset">Agree on a phrase with a friend and write in any messenger so that only you two can read it</string>
+    <string name="yolo_secret_phrase_hint" tools:keep="@string/yolo_secret_phrase_hint">Longer is safer. Tell it in person. Leave empty to remove.</string>
+    <string name="yolo_secret_phrase_error" tools:keep="@string/yolo_secret_phrase_error">Could not store the phrase</string>
+    <string name="yolo_based_on" tools:keep="@string/yolo_based_on">Based on HeliBoard</string>
+    <string name="yolo_based_on_summary" tools:keep="@string/yolo_based_on_summary">Open source keyboard by HeliBorg and contributors</string>
+</resources>

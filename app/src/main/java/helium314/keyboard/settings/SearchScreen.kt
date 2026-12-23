@@ -14,13 +14,12 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalTextStyle
@@ -31,7 +30,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.TextFieldDefaults
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -52,7 +50,11 @@ import helium314.keyboard.latin.R
 import helium314.keyboard.latin.utils.BackButton
 import helium314.keyboard.latin.utils.CloseIcon
 import helium314.keyboard.latin.utils.SearchIcon
-import helium314.keyboard.settings.preferences.PreferenceCategory
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
 
 @Composable
 fun SearchSettingsScreen(
@@ -73,15 +75,16 @@ fun SearchSettingsScreen(
                     Column(
                         Modifier.verticalScroll(rememberScrollState()).then(Modifier.padding(innerPadding))
                     ) {
-                        settings.forEach {
-                            if (it is Int) {
-                                PreferenceCategory(stringResource(it))
-                            } else {
-                                // this only animates appearing prefs
-                                // a solution would be using a list(visible to key)
-                                AnimatedVisibility(visible = it != null) {
-                                    if (it != null)
-                                        SettingsActivity.settingsContainer[it]?.Preference()
+                        settings.toGroups().forEach { (title, keys) ->
+                            // a card without visible settings would be an empty shape
+                            if (keys.any { it != null }) YoloCard(title?.let { stringResource(it) }) {
+                                keys.forEach {
+                                    // this only animates appearing prefs
+                                    // a solution would be using a list(visible to key)
+                                    AnimatedVisibility(visible = it != null) {
+                                        if (it != null)
+                                            SettingsActivity.settingsContainer[it]?.Preference()
+                                    }
                                 }
                             }
                         }
@@ -110,7 +113,19 @@ fun SearchSettingsScreen(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+/** Splits the list at category titles (Int), null is a setting that's currently hidden */
+private fun List<Any?>.toGroups(): List<Pair<Int?, List<Any?>>> {
+    val groups = mutableListOf<Pair<Int?, MutableList<Any?>>>()
+    forEach {
+        if (it is Int) groups.add(it to mutableListOf())
+        else {
+            if (groups.isEmpty()) groups.add(null to mutableListOf())
+            groups.last().second.add(it)
+        }
+    }
+    return groups
+}
+
 @Composable
 fun <T: Any?> SearchScreen(
     onClickBack: () -> Unit,
@@ -138,58 +153,56 @@ fun <T: Any?> SearchScreen(
                 if (showSearch || searchText.text.isNotEmpty()) setShowSearch(false)
                 else onClickBack()
             }
-            Surface(
-                color = MaterialTheme.colorScheme.surfaceContainer,
+            Row(
+                Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 14.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Column {
-                    TopAppBar(
-                        title = title,
-                        windowInsets = WindowInsets(0),
-                        navigationIcon = {
-                            BackButton {
-                                if (showSearch) setShowSearch(false)
-                                else onClickBack()
-                            }
-                        },
-                        actions = {
-                            if (icon == null)
-                                IconButton(onClick = { setShowSearch(!showSearch) }) { SearchIcon() }
-                            else
-                                icon()
-                            if (menu != null)
-                                Box {
-                                    var showMenu by remember { mutableStateOf(false) }
-                                    IconButton(
-                                        onClick = { showMenu = true }
-                                    ) { Icon(painterResource(R.drawable.ic_arrow_left), "menu", Modifier.rotate(-90f)) }
-                                    DropdownMenu(
-                                        expanded = showMenu,
-                                        onDismissRequest = { showMenu = false }
-                                    ) {
-                                        menu.forEach {
-                                            DropdownMenuItem(
-                                                text = { Text(it.first) },
-                                                onClick = { showMenu = false; it.second() }
-                                            )
-                                        }
-                                    }
-                                }
-                        },
-                    )
-                    ExpandableSearchField(
-                        expanded = showSearch,
-                        onDismiss = { setShowSearch(false) },
-                        search = searchText,
-                        onSearchChange = { searchText = it },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 8.dp),
-                        colors = TextFieldDefaults.colors(
-                            focusedContainerColor = MaterialTheme.colorScheme.surface
-                        )
-                    )
+                BackButton {
+                    if (showSearch) setShowSearch(false)
+                    else onClickBack()
                 }
+                Box(Modifier.weight(1f)) {
+                    CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.titleLarge) { title() }
+                }
+                if (icon == null)
+                    RoundButton({ setShowSearch(!showSearch) }) { SearchIcon() }
+                else
+                    icon()
+                if (menu != null)
+                    Box {
+                        var showMenu by remember { mutableStateOf(false) }
+                        RoundButton({ showMenu = true }) {
+                            Icon(painterResource(R.drawable.ic_arrow_left), "menu", Modifier.rotate(-90f))
+                        }
+                        DropdownMenu(
+                            expanded = showMenu,
+                            onDismissRequest = { showMenu = false }
+                        ) {
+                            menu.forEach {
+                                DropdownMenuItem(
+                                    text = { Text(it.first) },
+                                    onClick = { showMenu = false; it.second() }
+                                )
+                            }
+                        }
+                    }
             }
+            ExpandableSearchField(
+                expanded = showSearch,
+                onDismiss = { setShowSearch(false) },
+                search = searchText,
+                onSearchChange = { searchText = it },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 4.dp),
+                colors = TextFieldDefaults.colors(
+                    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedIndicatorColor = Color.Transparent
+                )
+            )
             CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.bodyLarge) {
                 if (searchText.text.isBlank() && content != null) {
                     Column {
@@ -200,9 +213,12 @@ fun <T: Any?> SearchScreen(
                     Scaffold(
                         contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)
                     ) { innerPadding ->
-                        LazyColumn(contentPadding = innerPadding) {
-                            items(items) {
-                                itemContent(it)
+                        LazyColumn(contentPadding = innerPadding, modifier = Modifier.padding(listPadding)) {
+                            itemsIndexed(items) { index, item ->
+                                Surface(
+                                    shape = listItemShape(index, items.size),
+                                    color = MaterialTheme.colorScheme.surfaceContainer
+                                ) { itemContent(item) }
                             }
                         }
                     }
@@ -239,6 +255,7 @@ fun ExpandableSearchField(
                 else onSearchChange(TextFieldValue())
             }) { CloseIcon(android.R.string.cancel) } },
             singleLine = true,
+            shape = CircleShape,
             colors = colors,
             textStyle = contentTextDirectionStyle,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search)

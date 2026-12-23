@@ -45,6 +45,8 @@ import androidx.core.content.edit
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.FoldableUtils
 import helium314.keyboard.settings.dialogs.ThreeButtonAlertDialog
+import helium314.keyboard.yolo.YoloPalette
+import helium314.keyboard.yolo.YoloPrefs
 
 @Composable
 fun AppearanceScreen(
@@ -57,6 +59,13 @@ fun AppearanceScreen(
         Log.v("irrelevant", "stupid way to trigger recomposition on preference change")
     val dayNightMode = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && prefs.getBoolean(Settings.PREF_THEME_DAY_NIGHT, Defaults.PREF_THEME_DAY_NIGHT)
     val items = listOf(
+        TRY_KEYBOARD,
+        R.string.yolo_palette,
+        YoloPrefs.PALETTE,
+        if (YoloPalette.current(prefs) == YoloPalette.CUSTOM) YoloPrefs.HUE else null,
+        YoloPrefs.AMOLED,
+        YoloPrefs.CORNERS,
+        YoloPrefs.PRESS_ANIMATION,
         R.string.settings_screen_theme,
         Settings.PREF_THEME_STYLE,
         Settings.PREF_ICON_STYLE,
@@ -102,7 +111,7 @@ fun AppearanceScreen(
     )
 }
 
-fun createAppearanceSettings(context: Context) = listOf(
+fun createAppearanceSettings(context: Context) = createYoloAppearanceSettings(context) + listOf(
     Setting(context, Settings.PREF_THEME_STYLE, R.string.theme_style) { setting ->
         val ctx = LocalContext.current
         val prefs = ctx.prefs()
