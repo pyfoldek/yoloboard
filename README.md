@@ -1,6 +1,22 @@
-# YoloBoard
+<p align="center"><img src="docs/icon.svg" width="120" alt="YoloBoard"></p>
 
-Клавиатура для Android: приватная, быстрая, большая и закруглённая. Форк [HeliBoard](https://github.com/HeliBorg/HeliBoard) 4.2 в стиле [Yologram](https://github.com/pyfoldek/yologram).
+<h1 align="center">YoloBoard</h1>
+
+<p align="center">Клавиатура без интернета:<br>исправляет раскладку и шифрует сообщения</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Android-8%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android: 8+">
+  <a href="https://github.com/HeliBorg/HeliBoard"><img src="https://img.shields.io/badge/%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%B0-HeliBoard-6750A4?style=for-the-badge" alt="основа: HeliBoard"></a>
+  <img src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-GPL--3.0-4F378B?style=for-the-badge" alt="лицензия: GPL-3.0">
+</p>
+
+<p align="center"><a href="https://yolo.pyfold.org"><b>Скачать APK</b></a></p>
+
+<p align="center">
+  <img src="docs/screens/dark.webp" width="32%" alt="Тёмная">
+  <img src="docs/screens/light.webp" width="32%" alt="Светлая">
+  <img src="docs/screens/green.webp" width="32%" alt="Зелёная">
+</p>
 
 ## Приватность
 
