@@ -34,6 +34,8 @@
     <string name="yolo_preferences_summary" tools:keep="@string/yolo_preferences_summary">Vibration, sound, clipboard, extra keys</string>
     <string name="yolo_toolbar_summary" tools:keep="@string/yolo_toolbar_summary">Buttons above the keys</string>
     <string name="yolo_correction_summary" tools:keep="@string/yolo_correction_summary">Autocorrection and suggestions</string>
+    <string name="yolo_design" tools:keep="@string/yolo_design">Design</string>
+    <string name="yolo_design_new">New</string>
     <string name="yolo_palette" tools:keep="@string/yolo_palette">Palette</string>
     <string name="yolo_hue" tools:keep="@string/yolo_hue">Hue</string>
     <string name="yolo_amoled" tools:keep="@string/yolo_amoled">Pure black</string>

@@ -10,6 +10,7 @@ object YoloPrefs {
     const val PALETTE = "yolo_palette"
     const val HUE = "yolo_hue"
     const val AMOLED = "yolo_amoled"
+    const val MATERIAL = "yolo_material" // the look before neobrutalism
     const val CORNERS = "yolo_corners"
     const val PRESS_ANIMATION = "yolo_press_animation"
 

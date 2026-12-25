@@ -44,7 +44,7 @@ fun Modifier.outlined(
 fun edge(
     shape: Shape,
     color: Color,
-): BorderStroke? = if (shape == RectangleShape || color.alpha < 0.5f) null else BorderStroke(2.dp, LocalLine.current)
+): BorderStroke? = if (Design.material || shape == RectangleShape || color.alpha < 0.5f) null else BorderStroke(2.dp, LocalLine.current)
 
 private data class LineElement(
     val shape: Shape,
@@ -71,6 +71,7 @@ private class LineNode(
     CompositionLocalConsumerModifierNode {
     override fun ContentDrawScope.draw() {
         drawContent()
+        if (Design.material) return
         // small things get a thinner line, or nothing would be left of them
         val w = minOf(2.dp.toPx(), size.minDimension * 0.1f)
         if (w <= 0f) return
@@ -87,8 +88,9 @@ private class LineNode(
 
 /** The black bar at the bottom of the apps. */
 object DockPaint {
-    val back = Color(0xFF1C1C1C)
-    val chosen = Color.White
+    val back: Color @Composable get() = Design.pick(Color(0xFF1C1C1C)) { surfaceContainerHigh }
+    val chosen: Color @Composable get() = Design.pick(Color.White) { secondaryContainer }
 
-    fun ink(on: Boolean) = if (on) Ink else Color.White
+    @Composable
+    fun ink(on: Boolean): Color = Design.pick(if (on) Ink else Color.White) { if (on) onSecondaryContainer else onSurfaceVariant }
 }

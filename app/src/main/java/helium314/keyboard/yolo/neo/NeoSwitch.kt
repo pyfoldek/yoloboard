@@ -9,7 +9,7 @@ import androidx.compose.ui.Modifier
 
 /** A switch with a black line: bright when on, grey when off. */
 @Composable
-fun neoSwitchColors(): SwitchColors = SwitchDefaults.colors(
+fun neoSwitchColors(): SwitchColors = if (Design.material) SwitchDefaults.colors() else SwitchDefaults.colors(
     checkedTrackColor = MaterialTheme.colorScheme.secondaryContainer,
     checkedThumbColor = Ink,
     checkedIconColor = MaterialTheme.colorScheme.secondaryContainer,

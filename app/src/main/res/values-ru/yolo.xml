@@ -34,6 +34,8 @@
     <string name="yolo_preferences_summary" tools:keep="@string/yolo_preferences_summary">Вибрация, звук, буфер обмена, доп. клавиши</string>
     <string name="yolo_toolbar_summary" tools:keep="@string/yolo_toolbar_summary">Кнопки над клавишами</string>
     <string name="yolo_correction_summary" tools:keep="@string/yolo_correction_summary">Автозамена и подсказки</string>
+    <string name="yolo_design" tools:keep="@string/yolo_design">Дизайн</string>
+    <string name="yolo_design_new">Новый</string>
     <string name="yolo_palette" tools:keep="@string/yolo_palette">Палитра</string>
     <string name="yolo_hue" tools:keep="@string/yolo_hue">Оттенок</string>
     <string name="yolo_amoled" tools:keep="@string/yolo_amoled">Чистый чёрный</string>

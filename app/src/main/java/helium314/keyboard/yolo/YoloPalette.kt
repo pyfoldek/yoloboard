@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.yolo
 
+import android.graphics.Color
+import helium314.keyboard.yolo.neo.Design
 import android.content.Context
 import android.content.SharedPreferences
 import android.os.Build
@@ -21,6 +23,7 @@ import kotlin.math.sin
 /** Colour roles of the settings and the keyboard, built from one hue: flat paints, ink and a line around everything. */
 class YoloScheme(private val hue: Double, private val chroma: Double, val dark: Boolean, amoled: Boolean) {
     private val black = dark && amoled
+    private val material = Design.material
 
     val colors: ColorScheme = run {
         val angle = Math.toRadians(hue)
@@ -34,19 +37,19 @@ class YoloScheme(private val hue: Double, private val chroma: Double, val dark: 
     val onSecondaryContainer = colors.onSecondaryContainer.toArgb()
 
     /** the enter key is black on a bright wall and bright on a black one */
-    val action = (if (dark) colors.primaryContainer else colors.inverseSurface).toArgb()
-    val onAction = (if (dark) colors.onPrimaryContainer else colors.inverseOnSurface).toArgb()
+    val action = (if (material) colors.primary else if (dark) colors.primaryContainer else colors.inverseSurface).toArgb()
+    val onAction = (if (material) colors.onPrimary else if (dark) colors.onPrimaryContainer else colors.inverseOnSurface).toArgb()
 
     val keyboard = colors.background.toArgb()
     val key = (if (dark) colors.surfaceContainerHigh else colors.surfaceContainer).toArgb()
     val popup = (if (dark) colors.surfaceContainerHighest else colors.surfaceContainerLowest).toArgb()
     val text = colors.onSurface.toArgb()
     val hint = colors.onSurfaceVariant.toArgb()
-    val line = lineOn(dark).toArgb()
+    val line = if (material) Color.TRANSPARENT else lineOn(dark).toArgb()
 
     override fun equals(other: Any?) = other is YoloScheme
-            && other.hue == hue && other.chroma == chroma && other.dark == dark && other.black == black
-    override fun hashCode() = hue.hashCode() + 31 * chroma.hashCode()
+            && other.hue == hue && other.chroma == chroma && other.dark == dark && other.black == black && other.material == material
+    override fun hashCode() = hue.hashCode() + 31 * chroma.hashCode() + material.hashCode()
 }
 
 enum class YoloPalette(@StringRes val title: Int, private val hue: Int, private val chroma: Int) {
@@ -63,6 +66,7 @@ enum class YoloPalette(@StringRes val title: Int, private val hue: Int, private 
     CUSTOM(R.string.yolo_palette_custom, 0, 0);
 
     fun scheme(context: Context, prefs: SharedPreferences, dark: Boolean): YoloScheme {
+        Design.load(prefs)
         val amoled = prefs.getBoolean(YoloPrefs.AMOLED, YoloPrefs.DEFAULT_AMOLED)
         if (this == CUSTOM)
             return YoloScheme(prefs.getInt(YoloPrefs.HUE, YoloPrefs.DEFAULT_HUE).toDouble(), 46.0, dark, amoled)

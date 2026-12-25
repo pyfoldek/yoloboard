@@ -42,7 +42,7 @@ fun Surface(
     shadowElevation: Dp = 0.dp,
     border: BorderStroke? = edge(shape, color),
     content: @Composable () -> Unit,
-) = MSurface(modifier, shape, color, contentColor, 0.dp, 0.dp, border, content)
+) = MSurface(modifier, shape, color, contentColor, if (Design.material) tonalElevation else 0.dp, if (Design.material) shadowElevation else 0.dp, border, content)
 
 @Composable
 fun Surface(
@@ -57,7 +57,7 @@ fun Surface(
     border: BorderStroke? = edge(shape, color),
     interactionSource: MutableInteractionSource? = null,
     content: @Composable () -> Unit,
-) = MSurface(onClick, modifier, enabled, shape, color, contentColor, 0.dp, 0.dp, border, interactionSource, content)
+) = MSurface(onClick, modifier, enabled, shape, color, contentColor, if (Design.material) tonalElevation else 0.dp, if (Design.material) shadowElevation else 0.dp, border, interactionSource, content)
 
 @Composable
 fun Surface(
@@ -73,14 +73,14 @@ fun Surface(
     border: BorderStroke? = edge(shape, color),
     interactionSource: MutableInteractionSource? = null,
     content: @Composable () -> Unit,
-) = MSurface(selected, onClick, modifier, enabled, shape, color, contentColor, 0.dp, 0.dp, border, interactionSource, content)
+) = MSurface(selected, onClick, modifier, enabled, shape, color, contentColor, if (Design.material) tonalElevation else 0.dp, if (Design.material) shadowElevation else 0.dp, border, interactionSource, content)
 
 @Composable
 fun Card(
     modifier: Modifier = Modifier,
     shape: Shape = CardDefaults.shape,
     colors: CardColors = CardDefaults.cardColors(),
-    elevation: CardElevation = CardDefaults.cardElevation(0.dp),
+    elevation: CardElevation = if (Design.material) CardDefaults.cardElevation() else CardDefaults.cardElevation(0.dp),
     border: BorderStroke? = edge(shape, colors.containerColor),
     content: @Composable ColumnScope.() -> Unit,
 ) = MCard(modifier, shape, colors, elevation, border, content)
@@ -92,7 +92,7 @@ fun Card(
     enabled: Boolean = true,
     shape: Shape = CardDefaults.shape,
     colors: CardColors = CardDefaults.cardColors(),
-    elevation: CardElevation = CardDefaults.cardElevation(0.dp),
+    elevation: CardElevation = if (Design.material) CardDefaults.cardElevation() else CardDefaults.cardElevation(0.dp),
     border: BorderStroke? = edge(shape, colors.containerColor),
     interactionSource: MutableInteractionSource? = null,
     content: @Composable ColumnScope.() -> Unit,
@@ -101,7 +101,7 @@ fun Card(
 /** The main button is black, whatever the accent is. */
 @Composable
 fun mainButtonColors(): ButtonColors =
-    ButtonDefaults.buttonColors(
+    if (Design.material) ButtonDefaults.buttonColors() else ButtonDefaults.buttonColors(
         containerColor = MaterialTheme.colorScheme.inverseSurface,
         contentColor = MaterialTheme.colorScheme.inverseOnSurface,
     )
@@ -113,7 +113,7 @@ fun Button(
     enabled: Boolean = true,
     shape: Shape = ButtonDefaults.shape,
     colors: ButtonColors = mainButtonColors(),
-    elevation: ButtonElevation? = null,
+    elevation: ButtonElevation? = if (Design.material) ButtonDefaults.buttonElevation() else null,
     border: BorderStroke? = if (enabled) edge(shape, colors.containerColor) else null,
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
     interactionSource: MutableInteractionSource? = null,
@@ -127,7 +127,7 @@ fun FilledTonalButton(
     enabled: Boolean = true,
     shape: Shape = ButtonDefaults.filledTonalShape,
     colors: ButtonColors = ButtonDefaults.filledTonalButtonColors(),
-    elevation: ButtonElevation? = null,
+    elevation: ButtonElevation? = if (Design.material) ButtonDefaults.buttonElevation() else null,
     border: BorderStroke? = if (enabled) edge(shape, colors.containerColor) else null,
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
     interactionSource: MutableInteractionSource? = null,

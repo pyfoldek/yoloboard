@@ -75,17 +75,21 @@ object Paint {
     private val hues = listOf(38.0, 72.0, 118.0, 148.0, 232.0, 295.0, 330.0)
     private val tones = listOf(74, 82, 88, 90, 80, 75, 82)
     private val strength = listOf(0.18, 0.15, 0.17, 0.12, 0.13, 0.15, 0.15)
-    val all: List<Color> = hues.indices.map { Tones(hues[it] * PI / 180, strength[it])(tones[it]) }
+    private val bright: List<Color> = hues.indices.map { Tones(hues[it] * PI / 180, strength[it])(tones[it]) }
+    private val pale: List<Color> = hues.map { Tones(it * PI / 180, 0.06)(90) }
+
+    /** In the calm look the same paints are pastel. */
+    val all: List<Color> get() = if (Design.material) pale else bright
 
     /** The same paint for a whole screen: never so deep that small print gets lost on it. */
-    fun wall(paint: Color): Color = all.indexOf(paint).let { if (it < 0) paint else Tones(hues[it] * PI / 180, 0.16)(maxOf(tones[it], 80)) }
+    fun wall(paint: Color): Color = bright.indexOf(paint).let { if (it < 0) paint else Tones(hues[it] * PI / 180, 0.16)(maxOf(tones[it], 80)) }
 
     private fun far(a: Double, b: Double): Double = abs((a - b + 540) % 360 - 180)
 
     /** The paints from the farthest from [hue] (in radians) to the nearest. */
     fun away(hue: Double): List<Color> {
         val h = (hue * 180 / PI + 360) % 360
-        return hues.indices.sortedByDescending { far(hues[it], h) }.map { all[it] }
+        return hues.indices.sortedByDescending { far(hues[it], h) }.map { bright[it] }
     }
 
     /** The same thing always gets the same paint. */
@@ -100,6 +104,7 @@ private val mine = Regex("^Y[Oo][Ll][Oo]|Внешний|^Вид$|Оформле�
 /** The colour behind a screen called [key]. It never meets the colours of the cards on it. */
 fun paper(seed: Color, dark: Boolean, amoled: Boolean, key: String): Color {
     val own = scheme(seed, dark, amoled).background
+    if (Design.material) return own
     val (hue, chroma) = oklch(seed)
     // the first screen and the one where the colour is chosen show that very colour
     if (dark || chroma < 0.02 || mine.containsMatchIn(key)) return own
@@ -110,6 +115,7 @@ fun paper(seed: Color, dark: Boolean, amoled: Boolean, key: String): Color {
 }
 
 fun scheme(seed: Color, dark: Boolean, amoled: Boolean): ColorScheme {
+    if (Design.material) return calm(seed, dark, amoled)
     val (hue, chroma) = oklch(seed)
     val grey = chroma < 0.02
     val main = Tones(hue, if (grey) 0.0 else chroma.coerceIn(0.13, 0.20))
@@ -149,6 +155,51 @@ fun scheme(seed: Color, dark: Boolean, amoled: Boolean): ColorScheme {
             surfaceBright = Color.White, surfaceDim = soft(86),
             surfaceContainerLowest = Color.White, surfaceContainerLow = soft(95), surfaceContainer = neutral(99),
             surfaceContainerHigh = soft(95), surfaceContainerHighest = soft(90),
+        )
+    }
+}
+
+/** The colours of Material the apps had before. */
+private fun calm(seed: Color, dark: Boolean, amoled: Boolean): ColorScheme {
+    val (hue, chroma) = oklch(seed)
+    val grey = chroma < 0.02
+    val primary = Tones(hue, if (grey) 0.0 else chroma.coerceIn(0.12, 0.20))
+    val secondary = Tones(hue, if (grey) 0.0 else 0.05)
+    val tertiary = Tones(hue + PI / 3, if (grey) 0.0 else 0.10)
+    val neutral = Tones(hue, if (grey) 0.0 else 0.018)
+    val variant = Tones(hue, if (grey) 0.0 else 0.03)
+    val error = Tones(29 * PI / 180, 0.17)
+    return if (dark) {
+        darkColorScheme(
+            primary = primary(80), onPrimary = primary(20), primaryContainer = primary(30), onPrimaryContainer = primary(90),
+            inversePrimary = primary(40),
+            secondary = secondary(80), onSecondary = secondary(20), secondaryContainer = secondary(30), onSecondaryContainer = secondary(90),
+            tertiary = tertiary(80), onTertiary = tertiary(20), tertiaryContainer = tertiary(30), onTertiaryContainer = tertiary(90),
+            background = if (amoled) Color.Black else neutral(6), onBackground = neutral(90),
+            surface = if (amoled) Color.Black else neutral(6), onSurface = neutral(90),
+            surfaceVariant = variant(30), onSurfaceVariant = variant(80), surfaceTint = primary(80),
+            inverseSurface = neutral(90), inverseOnSurface = neutral(20),
+            error = error(80), onError = error(20), errorContainer = error(30), onErrorContainer = error(90),
+            outline = variant(60), outlineVariant = variant(30), scrim = Color.Black,
+            surfaceBright = neutral(24), surfaceDim = neutral(6),
+            surfaceContainerLowest = neutral(if (amoled) 0 else 4), surfaceContainerLow = neutral(if (amoled) 6 else 10),
+            surfaceContainer = neutral(if (amoled) 9 else 13), surfaceContainerHigh = neutral(if (amoled) 13 else 18),
+            surfaceContainerHighest = neutral(if (amoled) 18 else 23),
+        )
+    } else {
+        lightColorScheme(
+            primary = primary(40), onPrimary = primary(100), primaryContainer = primary(90), onPrimaryContainer = primary(10),
+            inversePrimary = primary(80),
+            secondary = secondary(40), onSecondary = secondary(100), secondaryContainer = secondary(90), onSecondaryContainer = secondary(10),
+            tertiary = tertiary(40), onTertiary = tertiary(100), tertiaryContainer = tertiary(90), onTertiaryContainer = tertiary(10),
+            background = neutral(94), onBackground = neutral(10), surface = neutral(94), onSurface = neutral(10),
+            surfaceVariant = variant(90), onSurfaceVariant = variant(30), surfaceTint = primary(40),
+            inverseSurface = neutral(20), inverseOnSurface = neutral(95),
+            error = error(40), onError = error(100), errorContainer = error(90), onErrorContainer = error(10),
+            outline = variant(50), outlineVariant = variant(80), scrim = Color.Black,
+            surfaceBright = neutral(98), surfaceDim = neutral(87),
+            surfaceContainerLowest = neutral(100), surfaceContainerLow = neutral(99), surfaceContainer = neutral(98),
+            surfaceContainerHigh = neutral(90), surfaceContainerHighest = neutral(87),
         )
     }
 }

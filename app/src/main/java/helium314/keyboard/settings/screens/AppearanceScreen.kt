@@ -61,6 +61,7 @@ fun AppearanceScreen(
     val items = listOf(
         TRY_KEYBOARD,
         R.string.yolo_palette,
+        YoloPrefs.MATERIAL,
         YoloPrefs.PALETTE,
         if (YoloPalette.current(prefs) == YoloPalette.CUSTOM) YoloPrefs.HUE else null,
         YoloPrefs.AMOLED,

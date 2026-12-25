@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings.screens
 
+import helium314.keyboard.settings.preferences.ListPreference
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.compose.foundation.background
@@ -66,6 +67,9 @@ const val TRY_KEYBOARD = "yolo_try"
 
 fun createYoloAppearanceSettings(context: Context) = listOf(
     Setting(context, TRY_KEYBOARD, R.string.yolo_try) { TryField(it.title) },
+    Setting(context, YoloPrefs.MATERIAL, R.string.yolo_design) {
+        ListPreference(it, listOf(stringResource(R.string.yolo_design_new) to false, "Material" to true), false) { reload() }
+    },
     Setting(context, YoloPrefs.PALETTE, R.string.yolo_palette) { PaletteStrip() },
     Setting(context, YoloPrefs.HUE, R.string.yolo_hue) {
         InlineSlider(it.title, it.key, YoloPrefs.DEFAULT_HUE, 0f..359f, { hue -> "$hue°" }, hueBrush)

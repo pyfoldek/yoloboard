@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings
 
+import helium314.keyboard.yolo.neo.Design
 import helium314.keyboard.yolo.neo.Ink
 import helium314.keyboard.yolo.neo.Paint
 import helium314.keyboard.yolo.neo.slab
@@ -57,10 +58,10 @@ val listPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = 12.dp)
 @Composable
 fun IconTile(@DrawableRes icon: Int, size: Int = 44) {
     Box(
-        Modifier.size(size.dp).slab(RoundedCornerShape((size / 3).dp), Paint.of(icon)),
+        Modifier.size(size.dp).slab(RoundedCornerShape((size / 3).dp), Design.pick(Paint.of(icon)) { primaryContainer }),
         contentAlignment = Alignment.Center
     ) {
-        Icon(painterResource(icon), null, Modifier.size((size / 2 + 2).dp), tint = Ink)
+        Icon(painterResource(icon), null, Modifier.size((size / 2 + 2).dp), tint = Design.pick(Ink) { onPrimaryContainer })
     }
 }
 
