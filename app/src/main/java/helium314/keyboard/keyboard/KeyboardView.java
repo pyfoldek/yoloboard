@@ -654,6 +654,12 @@ public class KeyboardView extends View {
         freeOffscreenBuffer();
     }
 
+    /** The functional keys of YoloBoard are bright in both themes, their icons are as dark as their labels. */
+    private ColorType functionalIconColor(Key key) {
+        return mColors instanceof helium314.keyboard.yolo.YoloColors && key.hasFunctionalBackground()
+                ? ColorType.FUNCTIONAL_KEY_TEXT : ColorType.KEY_ICON;
+    }
+
     private void setKeyIconColor(Key key, Drawable icon, Keyboard keyboard) {
         if (key.hasActionKeyBackground()) {
             mColors.setColor(icon, ColorType.ACTION_KEY_ICON);
@@ -661,9 +667,9 @@ public class KeyboardView extends View {
             if (keyboard.mId.getElement().isAlphabetShifted())
                 mColors.setColor(icon, ColorType.SHIFT_KEY_ICON);
             else
-                mColors.setColor(icon, ColorType.KEY_ICON); // normal key if not shifted
+                mColors.setColor(icon, functionalIconColor(key)); // normal key if not shifted
         } else if (key.getBackgroundType() != Key.BACKGROUND_TYPE_NORMAL) {
-            mColors.setColor(icon, ColorType.KEY_ICON);
+            mColors.setColor(icon, functionalIconColor(key));
         } else if (this instanceof PopupKeysKeyboardView) {
             mColors.setColor(icon, ColorType.POPUP_KEY_ICON);
         } else if (key.getCode() == Constants.CODE_SPACE || key.getCode() == KeyCode.ZWNJ) {

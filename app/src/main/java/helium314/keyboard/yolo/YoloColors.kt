@@ -52,7 +52,10 @@ class YoloColors(
         TOOL_BAR_EXPAND_KEY_BACKGROUND to scheme.secondaryContainer,
         TOOL_BAR_EXPAND_KEY to scheme.onSecondaryContainer,
         SUGGESTION_AUTO_CORRECT to scheme.primary,
-    ))
+    )).apply {
+        // unless the user wants it in the accent color
+        if (base.get(SHIFT_KEY_ICON) == base.get(KEY_TEXT)) put(SHIFT_KEY_ICON, scheme.onSecondaryContainer)
+    }
     private val filters = EnumMap<ColorType, PorterDuffColorFilter>(ColorType::class.java)
     private val popupKeys = ColorStateList(
         arrayOf(intArrayOf(android.R.attr.state_pressed), intArrayOf()),
