@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings.preferences
 
+import helium314.keyboard.yolo.neo.neoSwitchColors
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -14,7 +15,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
+import helium314.keyboard.yolo.neo.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -133,7 +134,7 @@ private fun PreferencePreview() {
                     name = "Preference with switch",
                     onClick = {}
                 ) {
-                    Switch(checked = true, onCheckedChange = {})
+                    Switch(colors = neoSwitchColors(), checked = true, onCheckedChange = {})
                 }
                 SwitchPreference(
                     name = "SwitchPreference",

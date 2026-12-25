@@ -3,7 +3,7 @@ package helium314.keyboard.settings.screens
 
 import android.content.Context
 import android.media.AudioManager
-import androidx.compose.material3.Surface
+import helium314.keyboard.yolo.neo.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.LocalContext

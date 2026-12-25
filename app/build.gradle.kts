@@ -13,8 +13,8 @@ android {
         applicationId = "org.pyfold.yoloboard"
         minSdk = 26
         targetSdk = 37
-        versionCode = 10000 // must stay above 4201, see AppUpgrade.kt
-        versionName = "1.0.0"
+        versionCode = 10100 // must stay above 4201, see AppUpgrade.kt
+        versionName = "1.1.0"
         ndk {
             abiFilters.clear()
             abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86_64"))

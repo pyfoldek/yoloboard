@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings
 
+import helium314.keyboard.yolo.neo.Ink
+import helium314.keyboard.yolo.neo.Paint
+import helium314.keyboard.yolo.neo.slab
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -14,7 +17,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
+import helium314.keyboard.yolo.neo.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -54,10 +57,10 @@ val listPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = 12.dp)
 @Composable
 fun IconTile(@DrawableRes icon: Int, size: Int = 44) {
     Box(
-        Modifier.size(size.dp).background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape((size / 3).dp)),
+        Modifier.size(size.dp).slab(RoundedCornerShape((size / 3).dp), Paint.of(icon)),
         contentAlignment = Alignment.Center
     ) {
-        Icon(painterResource(icon), null, Modifier.size((size / 2 + 2).dp), tint = MaterialTheme.colorScheme.onPrimaryContainer)
+        Icon(painterResource(icon), null, Modifier.size((size / 2 + 2).dp), tint = Ink)
     }
 }
 

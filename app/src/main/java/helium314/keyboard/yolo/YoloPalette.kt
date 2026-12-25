@@ -6,44 +6,43 @@ import android.content.SharedPreferences
 import android.os.Build
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
-import android.graphics.Color
+import androidx.compose.material3.ColorScheme
+import androidx.compose.ui.graphics.Color as ComposeColor
+import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.ColorUtils
 import helium314.keyboard.latin.R
+import helium314.keyboard.yolo.neo.lineOn
+import helium314.keyboard.yolo.neo.scheme
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.sin
 
-/**
- *  Colour roles of Material 3, built from one hue.
- *  A Material tone is the L of the Lab colour space, so the roles can be computed directly.
- */
+/** Colour roles of the settings and the keyboard, built from one hue: flat paints, ink and a line around everything. */
 class YoloScheme(private val hue: Double, private val chroma: Double, val dark: Boolean, amoled: Boolean) {
     private val black = dark && amoled
 
-    private fun tone(tone: Int, chroma: Double): Int {
-        if (tone == 0) return Color.BLACK // any chroma would result in a visible tint
+    val colors: ColorScheme = run {
         val angle = Math.toRadians(hue)
-        return ColorUtils.LABToColor(tone.toDouble(), chroma * cos(angle), chroma * sin(angle))
+        scheme(ComposeColor(ColorUtils.LABToColor(50.0, chroma * cos(angle), chroma * sin(angle))), dark, amoled)
     }
-    private fun neutral(tone: Int) = tone(tone, minOf(5.0, chroma / 4))
-    private fun secondary(tone: Int) = tone(tone, minOf(18.0, chroma / 2))
 
-    val primary = if (dark) tone(80, minOf(38.0, chroma)) else tone(40, chroma)
-    val onPrimary = if (dark) tone(20, chroma) else tone(100, 0.0)
-    val primaryContainer = if (dark) tone(30, chroma) else tone(90, minOf(16.0, chroma))
-    val onPrimaryContainer = if (dark) tone(90, minOf(16.0, chroma)) else tone(10, minOf(40.0, chroma))
-    val secondaryContainer = if (dark) secondary(if (black) 20 else 30) else secondary(87)
-    val onSecondaryContainer = if (dark) secondary(90) else secondary(10)
+    val primary = colors.primary.toArgb()
+    val onPrimary = colors.onPrimary.toArgb()
+    val primaryContainer = colors.primaryContainer.toArgb()
+    val secondaryContainer = colors.secondaryContainer.toArgb()
+    val onSecondaryContainer = colors.onSecondaryContainer.toArgb()
 
-    val background = if (black) neutral(0) else if (dark) neutral(7) else neutral(94)
-    val card = if (black) neutral(9) else if (dark) neutral(13) else neutral(99)
-    val keyboard = if (black) neutral(0) else if (dark) neutral(11) else neutral(92)
-    val key = if (black) neutral(13) else if (dark) neutral(22) else neutral(100)
-    val popup = if (black) neutral(18) else if (dark) neutral(27) else neutral(97)
-    val text = if (dark) neutral(92) else neutral(10)
-    val hint = if (dark) neutral(72) else neutral(38)
-    val outline = if (dark) neutral(55) else neutral(52)
+    /** the enter key is black on a bright wall and bright on a black one */
+    val action = (if (dark) colors.primaryContainer else colors.inverseSurface).toArgb()
+    val onAction = (if (dark) colors.onPrimaryContainer else colors.inverseOnSurface).toArgb()
+
+    val keyboard = colors.background.toArgb()
+    val key = (if (dark) colors.surfaceContainerHigh else colors.surfaceContainer).toArgb()
+    val popup = (if (dark) colors.surfaceContainerHighest else colors.surfaceContainerLowest).toArgb()
+    val text = colors.onSurface.toArgb()
+    val hint = colors.onSurfaceVariant.toArgb()
+    val line = lineOn(dark).toArgb()
 
     override fun equals(other: Any?) = other is YoloScheme
             && other.hue == hue && other.chroma == chroma && other.dark == dark && other.black == black

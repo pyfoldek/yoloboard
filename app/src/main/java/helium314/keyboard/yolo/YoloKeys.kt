@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.yolo
 
+import android.graphics.Color
 import android.animation.ValueAnimator
 import android.graphics.Canvas
 import android.graphics.ColorFilter
@@ -21,8 +22,14 @@ import java.util.IdentityHashMap
 import kotlin.math.min
 
 /** Key shape with adjustable corners, which change while the key is pressed. */
-class YoloKeyDrawable(private val normal: Int, private val pressed: Int, private val corners: Float) : Drawable() {
+class YoloKeyDrawable(private val normal: Int, private val pressed: Int, private val corners: Float,
+                      private val line: Int, width: Float) : Drawable() {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val outline = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        color = line
+        strokeWidth = width
+    }
 
     /** 0 is released, 1 is pressed; has to be set before every draw because the drawable is shared by all keys */
     var progress = 0f
@@ -38,7 +45,12 @@ class YoloKeyDrawable(private val normal: Int, private val pressed: Int, private
         val radius = min(b.width(), b.height()) / 2f * current
         paint.color = ColorUtils.blendARGB(normal, pressed, progress)
         if (alphaFactor < 1f) paint.alpha = (paint.alpha * alphaFactor).toInt()
-        canvas.drawRoundRect(b.left.toFloat(), b.top.toFloat(), b.right.toFloat(), b.bottom.toFloat(), radius, radius, paint)
+        val half = outline.strokeWidth / 2
+        outline.alpha = (Color.alpha(line) * alphaFactor).toInt()
+        // the line lies inside the bounds, neighbouring keys must not touch
+        val inner = (radius - half).coerceAtLeast(0f)
+        canvas.drawRoundRect(b.left + half, b.top + half, b.right - half, b.bottom - half, inner, inner, paint)
+        canvas.drawRoundRect(b.left + half, b.top + half, b.right - half, b.bottom - half, inner, inner, outline)
     }
 
     override fun isStateful() = true
@@ -61,7 +73,9 @@ class YoloKeyDrawable(private val normal: Int, private val pressed: Int, private
             return YoloKeyDrawable(
                 normal,
                 brightenOrDarken(brightenOrDarken(normal, true), true),
-                prefs.getInt(YoloPrefs.CORNERS, YoloPrefs.DEFAULT_CORNERS) / 100f
+                prefs.getInt(YoloPrefs.CORNERS, YoloPrefs.DEFAULT_CORNERS) / 100f,
+                (colors as? YoloColors)?.line ?: Color.TRANSPARENT,
+                1.5f * Settings.getCurrentContext().resources.displayMetrics.density
             )
         }
     }

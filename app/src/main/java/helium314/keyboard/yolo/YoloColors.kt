@@ -24,6 +24,9 @@ class YoloColors(
     override val hasKeyBorders: Boolean,
     keyboardBackground: Drawable?,
 ) : Colors {
+    /** around the keys */
+    val line get() = scheme.line
+
     private val base = DefaultColors(
         themeStyle, hasKeyBorders,
         accent = scheme.primary,
@@ -37,7 +40,8 @@ class YoloColors(
     )
 
     private val roles = EnumMap(mapOf(
-        ACTION_KEY_ICON to scheme.onPrimary,
+        ACTION_KEY_BACKGROUND to scheme.action,
+        ACTION_KEY_ICON to scheme.onAction,
         FUNCTIONAL_KEY_TEXT to scheme.onSecondaryContainer,
         KEY_PREVIEW_BACKGROUND to scheme.popup,
         POPUP_KEYS_BACKGROUND to scheme.popup,

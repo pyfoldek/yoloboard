@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings
 
+import helium314.keyboard.yolo.neo.outlined
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Box
@@ -25,7 +26,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
+import helium314.keyboard.yolo.neo.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldColors
@@ -215,9 +216,12 @@ fun <T: Any?> SearchScreen(
                     ) { innerPadding ->
                         LazyColumn(contentPadding = innerPadding, modifier = Modifier.padding(listPadding)) {
                             itemsIndexed(items) { index, item ->
+                                val shape = listItemShape(index, items.size)
                                 Surface(
-                                    shape = listItemShape(index, items.size),
-                                    color = MaterialTheme.colorScheme.surfaceContainer
+                                    modifier = Modifier.outlined(shape, joined = index > 0),
+                                    shape = shape,
+                                    color = MaterialTheme.colorScheme.surfaceContainer,
+                                    border = null
                                 ) { itemContent(item) }
                             }
                         }
